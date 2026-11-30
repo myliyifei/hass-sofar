@@ -75,6 +75,9 @@
       },
       "problem": {
         "name": "故障"
+      },
+      "flow": {
+        "name": "流量开关"
       }
     },
     "switch": {

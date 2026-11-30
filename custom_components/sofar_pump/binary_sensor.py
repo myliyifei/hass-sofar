@@ -10,7 +10,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
     entities = []
     for dev in coordinator.devices:
-        entities += [SofarRunning(coordinator, dev), SofarProblem(coordinator, dev)]
+        entities += [SofarRunning(coordinator, dev), SofarFlow(coordinator, dev),
+                     SofarProblem(coordinator, dev)]
     async_add_entities(entities)
 
 
@@ -39,3 +40,23 @@ class SofarProblem(SofarEntity, BinarySensorEntity):
     @property
     def extra_state_attributes(self):
         return {"error": self.props.get("Err"), "warning": self.props.get("WarnningTips")}
+
+
+class SofarFlow(SofarEntity, BinarySensorEntity):
+    """Flow switch (流量开关): first bit of SwitchState, "1" while water flows.
+
+    Inferred from a capture: it went to "1" when a tap was opened, before the
+    pump started.
+    """
+
+    _attr_icon = "mdi:waves-arrow-right"
+
+    def __init__(self, coordinator, device) -> None:
+        super().__init__(coordinator, device, "flow")
+
+    @property
+    def is_on(self):
+        state = self.props.get("SwitchState")
+        if not isinstance(state, list) or not state:
+            return None
+        return str(state[0]) == "1"

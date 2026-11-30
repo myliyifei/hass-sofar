@@ -75,6 +75,9 @@
       },
       "problem": {
         "name": "Fault"
+      },
+      "flow": {
+        "name": "Flow switch"
       }
     },
     "switch": {

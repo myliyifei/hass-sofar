@@ -19,7 +19,7 @@ PROPS = {
     "MainSwitch": 170, "P": 37, "StartP": 210, "EmtyRunP": 1, "CurrentP": 488,
     "Speed": 0, "Powerlpf": 0, "Iamax": 0, "VDC": 228, "WaterTemp": 20, "McTemp": 20,
     "IpmTemp": 25, "Err": "无", "WarnningTips": "", "RunWorkTimes": 1738,
-    "McuVersion": "1.0.1", "HardwareVersion": "1.0.0",
+    "SwitchState": ["0", "0", "1"], "McuVersion": "1.0.1", "HardwareVersion": "1.0.0",
 }
 
 
@@ -91,6 +91,7 @@ async def test_entities_and_first_poll(hass, fake_api):
     assert states["switch.v465pro_power"] == "on"
     assert states["binary_sensor.v465pro_running"] == "off"
     assert states["binary_sensor.v465pro_fault"] == "off"
+    assert states["binary_sensor.v465pro_flow_switch"] == "off"
 
 
 async def test_switch_and_numbers_write(hass, fake_api):

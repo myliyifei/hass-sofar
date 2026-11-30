@@ -35,7 +35,7 @@
 - **设备只在收到 `0x9EED` 之后的 120 秒内上报实时数据**，大约每 4～6 秒一次。不续期的话快照会一直停在旧值。协调器每 90 秒续一次（`LIVE_REPORT_RENEW`）。
 - 设置类属性（电源、压力）只有设备回复读寄存器指令时才会刷新。所以协调器每 300 秒读一次（`SETTINGS_REFRESH`），每次写入后也会立刻读回。
 - 回包有延迟，常常要等下一条指令下去才会到。写入后会把新值当作乐观值显示 120 秒，等快照里出现相同的值就清掉乐观值。
-- 实时数据：`CurrentP` 实时压力，单位 0.01 bar；`Speed` 转速 rpm；`Powerlpf` 功率 W；`Iamax` 电流 A；`VDC` 电压；`WaterTemp`、`McTemp`、`IpmTemp` 是温度；`Err` 为 `"无"` 表示没有故障。
+- 实时数据：`CurrentP` 实时压力，单位 0.01 bar；`Speed` 转速 rpm；`Powerlpf` 功率 W；`Iamax` 电流 A；`VDC` 电压；`WaterTemp`、`McTemp`、`IpmTemp` 是温度；`Err` 为 `"无"` 表示没有故障；`SwitchState[0]` 是流量开关（抓包里开水龙头后变成 "1"，比水泵启动早，属于推断，后两位含义未知）。
 - 还没摸清的部分：自动/手动模式、手动挡位、童锁、转速控制。`RunMode`、`ManualModeNum`、`SpeedCtrl` 对应哪个寄存器还不知道，要再抓一次专门切换这些功能的包。
 
 ## 开发
