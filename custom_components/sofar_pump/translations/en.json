@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "Sofar pump account",
-        "description": "Log in with the phone number and password of the 苏法尔智控 mini program.",
+        "description": "Log in with the username (the long number shown in the 苏法尔智控 mini program, not your phone number) and password.",
         "data": {
-          "username": "Phone number",
+          "username": "Username",
           "password": "Password"
         }
       },
@@ -17,7 +17,7 @@
       }
     },
     "error": {
-      "invalid_auth": "Wrong phone number or password",
+      "invalid_auth": "Wrong username or password",
       "cannot_connect": "Cannot reach the Sofar cloud",
       "no_devices": "No pumps on this account"
     },

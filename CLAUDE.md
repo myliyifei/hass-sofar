@@ -10,7 +10,7 @@
 
 | 用途 | 请求 |
 |---|---|
-| 登录 | `POST /admin-api/system/auth/login` `{"username": 手机号, "password": 明文, "deptId": 2}` → accessToken（30 天）。账号或密码错误时返回 code `1002000000` |
+| 登录 | `POST /admin-api/system/auth/login` `{"username": 用户名（小程序里显示的一长串数字，不是手机号；用手机号登录会失败）, "password": 明文, "deptId": 2}` → accessToken（30 天）。账号或密码错误时返回 code `1002000000` |
 | 设备列表 | `POST /app-api/mobile/device/getMyDeviceList` `{}` → `deviceId`（形如 `ESP32` + MAC）、name、model |
 | 状态快照 | `POST /app-api/mobile/openiita/getDeviceDetail` `{"deviceId"}` → `data.data.property.{名称: {value, occurred}}`，`state.online` |
 | 下发指令 | `POST /app-api/mobile/openiita/setDeviceProperty` `{"deviceId", "items": "{\"WriteD\": \"<hex>\"}"}` |

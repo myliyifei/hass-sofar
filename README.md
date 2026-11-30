@@ -1,6 +1,6 @@
 # Sofar Pump（苏法尔水泵）for Home Assistant
 
-这个集成把用微信小程序「苏法尔智控」控制的苏法尔 Wi-Fi 水泵接入 Home Assistant。它走官方云端，用小程序的手机号和密码登录。
+这个集成把用微信小程序「苏法尔智控」控制的苏法尔 Wi-Fi 水泵接入 Home Assistant。它走官方云端，用小程序里的用户名（一长串数字，不是手机号）和密码登录。
 
 已测试机型：灯塔系列 V4-65 PRO。同一云平台上的其他 Wi-Fi 机型理论上也能用，但没有验证过。
 
@@ -8,7 +8,7 @@
 
 1. 在 Marketplace（HACS）里添加自定义仓库 `https://github.com/myliyifei/hass-sofar`，类型选 Integration，然后安装。
 2. 重启 Home Assistant。
-3. 打开 设置 → 设备与服务 → 添加集成，搜索 **Sofar Pump**，输入小程序的手机号和密码。
+3. 打开 设置 → 设备与服务 → 添加集成，搜索 **Sofar Pump**，输入小程序里的用户名和密码。
 
 ## 实体
 

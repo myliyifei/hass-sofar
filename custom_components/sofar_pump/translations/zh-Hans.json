@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "苏法尔账号",
-        "description": "使用「苏法尔智控」小程序的手机号和密码登录。",
+        "description": "使用「苏法尔智控」小程序里的用户名（一长串数字，不是手机号）和密码登录。",
         "data": {
-          "username": "手机号",
+          "username": "用户名",
           "password": "密码"
         }
       },
@@ -17,7 +17,7 @@
       }
     },
     "error": {
-      "invalid_auth": "手机号或密码错误",
+      "invalid_auth": "用户名或密码错误",
       "cannot_connect": "无法连接苏法尔云端",
       "no_devices": "该账号下没有水泵"
     },
