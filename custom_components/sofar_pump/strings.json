@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Sofar pump account",
-        "description": "Log in with the username (the long number shown in the 苏法尔智控 mini program, not your phone number) and password.",
+        "description": "The username is the account shown in the Settings page of the 苏法尔智控 mini program (a long number, not your phone number). If you have only ever signed in with WeChat, set a password in the mini program first.",
         "data": {
           "username": "Username",
           "password": "Password"

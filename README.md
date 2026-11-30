@@ -9,6 +9,8 @@
 1. 在 Marketplace（HACS）里添加自定义仓库 `https://github.com/myliyifei/hass-sofar`，类型选 Integration，然后安装。
 2. 重启 Home Assistant。
 3. 打开 设置 → 设备与服务 → 添加集成，搜索 **Sofar Pump**，输入小程序里的用户名和密码。
+   - 用户名：小程序「设置」里显示的账户，是一长串数字，不是手机号。
+   - 密码：如果一直用微信登录、没有设过密码，先在小程序里设置一个。
 
 ## 实体
 
