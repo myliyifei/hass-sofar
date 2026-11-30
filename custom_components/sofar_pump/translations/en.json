@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sofar pump account",
+        "description": "Log in with the phone number and password of the 苏法尔智控 mini program.",
+        "data": {
+          "username": "Phone number",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter password",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong phone number or password",
+      "cannot_connect": "Cannot reach the Sofar cloud",
+      "no_devices": "No pumps on this account"
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Re-authentication succeeded"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pressure": {
+        "name": "Pressure"
+      },
+      "speed": {
+        "name": "Speed"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "motor_temperature": {
+        "name": "Motor temperature"
+      },
+      "ipm_temperature": {
+        "name": "IPM temperature"
+      },
+      "error": {
+        "name": "Error"
+      },
+      "start_count": {
+        "name": "Start count"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Running"
+      },
+      "problem": {
+        "name": "Fault"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      }
+    },
+    "number": {
+      "set_pressure": {
+        "name": "Set pressure"
+      },
+      "start_pressure": {
+        "name": "Start pressure"
+      }
+    }
+  },
+  "exceptions": {
+    "start_above_target": {
+      "message": "Start pressure must be below the set pressure ({target} bar)"
+    },
+    "target_below_start": {
+      "message": "Set pressure must be above the start pressure ({start} bar)"
+    }
+  }
+}
